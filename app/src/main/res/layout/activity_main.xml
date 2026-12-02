@@ -1,0 +1,85 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/scroll"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+    android:background="#F7F9FF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+        <LinearLayout android:id="@+id/avatarCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_avatar" android:padding="10dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="44dp" android:gravity="center_vertical">
+                <TextView android:id="@+id/avatarBadge" android:layout_width="0dp" android:layout_height="32dp" android:layout_weight="1"
+                    android:background="@drawable/bg_badge" android:gravity="center_vertical" android:paddingHorizontal="10dp"
+                    android:text="Avatar · VLibras" android:textColor="#334A72" android:textSize="12sp" android:fontFamily="sans-serif-medium"/>
+                <Button android:id="@+id/speedButton" style="@style/PillButton" android:layout_width="48dp" android:layout_height="44dp"
+                    android:layout_marginStart="4dp" android:text="1×" android:contentDescription="Velocidade da animação: normal"/>
+                <ImageButton android:id="@+id/expandButton" android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="@drawable/bg_pill" android:src="@drawable/ic_expand" android:contentDescription="Ampliar avatar nesta tela"/>
+            </LinearLayout>
+            <FrameLayout android:id="@+id/avatarStage" android:layout_width="match_parent" android:layout_height="178dp">
+                <FrameLayout android:id="@+id/playerHost" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                <LinearLayout android:id="@+id/avatarPlaceholder" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:orientation="vertical" android:background="#EFF3FC" android:paddingHorizontal="12dp">
+                    <ImageView android:layout_width="64dp" android:layout_height="64dp" android:background="@drawable/bg_badge"
+                        android:elevation="3dp" android:padding="10dp" android:src="@drawable/ic_hand" android:importantForAccessibility="no"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                        android:gravity="center" android:text="O avatar 3D aparecerá aqui\nao iniciar a tradução" android:textColor="#17243D"
+                        android:textSize="15sp" android:fontFamily="sans-serif-medium"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:gravity="center" android:text="Veja seu texto ganhar movimento em Libras." android:textColor="#6A7C9E" android:textSize="12sp"/>
+                </LinearLayout>
+            </FrameLayout>
+            <TextView android:id="@+id/avatarStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="26dp" android:gravity="center" android:text="Preparando o avatar…" android:textSize="12sp"
+                android:textColor="#5F7296" android:accessibilityLiveRegion="polite"/>
+            <Button android:id="@+id/reloadAvatar" style="@style/PillButton" android:layout_width="wrap_content" android:layout_height="40dp"
+                android:layout_gravity="center" android:text="Recarregar avatar" android:visibility="gone"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GLOSA:  "
+                    android:textSize="10sp" android:fontFamily="sans-serif-medium" android:textColor="#607395"/>
+                <TextView android:id="@+id/glossText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="Aguardando frase…" android:textSize="12sp" android:textColor="#5C7094" android:textIsSelectable="true"/>
+                <ImageButton android:id="@+id/repeatButton" android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="@android:color/transparent" android:src="@drawable/ic_repeat" android:enabled="false" android:alpha="0.35"
+                    android:contentDescription="Repetir tradução sem consultar o servidor"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:id="@+id/demoNotice" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:padding="10dp" android:background="@drawable/bg_pill"
+            android:text="Demonstração local · exemplos fixos, sem LLM. Use as frases rápidas ou o exemplo do banco."
+            android:textColor="#82541D" android:textSize="12sp" android:visibility="gone"/>
+        <TextView android:id="@+id/requestStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:padding="10dp" android:background="@drawable/bg_pill" android:textColor="#334A72"
+            android:textSize="13sp" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
+        <ProgressBar android:id="@+id/requestProgress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="4dp" android:indeterminate="true" android:visibility="gone"/>
+        <LinearLayout android:id="@+id/inputCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:elevation="2dp" android:padding="12dp" android:orientation="vertical">
+            <EditText android:id="@+id/sourceText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="72dp" android:maxLines="6" android:gravity="top|start" android:background="@android:color/transparent"
+                android:hint="Digite ou cole o texto para traduzir…" android:textColorHint="#A8B5CE" android:textColor="#223657"
+                android:textSize="16sp" android:inputType="textCapSentences|textMultiLine" android:padding="2dp"
+                android:contentDescription="Texto original para traduzir"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical">
+                <TextView android:id="@+id/charCount" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="0/500" android:textSize="12sp" android:textColor="#7586A3"/>
+                <Button android:id="@+id/pasteButton" style="@style/PillButton" android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:text="Colar" android:drawableStart="@drawable/ic_paste" android:drawablePadding="6dp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:text="Frases rápidas do dia a dia" android:textColor="#506487" android:textSize="12sp"/>
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="44dp" android:scrollbars="none">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical">
+                <Button android:id="@+id/phraseMorning" style="@style/PillButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Bom dia, como vai?"/>
+                <Button android:id="@+id/phraseThanks" style="@style/PillButton" android:layout_width="wrap_content" android:layout_height="36dp"
+                    android:layout_marginStart="6dp" android:text="Obrigado pela ajuda!"/>
+                <Button android:id="@+id/phraseWhere" style="@style/PillButton" android:layout_width="wrap_content" android:layout_height="36dp"
+                    android:layout_marginStart="6dp" android:text="Onde fica o banheiro?"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+        <Button android:id="@+id/translateButton" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp"
+            android:background="@drawable/bg_primary" android:text="Traduzir para Libras" android:textColor="#FFFFFF" android:textSize="16sp"
+            android:textAllCaps="false" android:fontFamily="sans-serif-medium" android:paddingHorizontal="24dp" android:drawableEnd="@drawable/ic_arrow"/>
+        <TextView android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center"
+            android:text="Toque para traduzir  •  Retorno tátil" android:textColor="#7C8EAD" android:textSize="11sp"/>
+    </LinearLayout>
+</ScrollView>

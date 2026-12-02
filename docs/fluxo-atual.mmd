@@ -1,0 +1,18 @@
+flowchart TD
+    A[Texto selecionado no Android ou digitado] --> B[MainActivity e ViewModel: validar até 500 caracteres]
+    B --> C{Versão instalada}
+    C -->|demo| D[Exemplos locais fixos: nenhum LLM]
+    C -->|debug / servidor| E[POST /traduzir: texto_portugues]
+    E --> F[API UTFPR: declara Llama 3.2 1B Instruct]
+    F --> G[JSON: status e glosa_candidata / glossa]
+    D --> H{Sucesso aceito pelo app?}
+    G --> H
+    H -->|não| I[Erro, abstenção ou revisão na mesma tela]
+    H -->|sim| J[Mostrar glosa e aguardar player]
+    K[Abertura da tela] --> L[WebView carrega Unity / WebGL do VLibras]
+    L --> M[Player pronto: on_load_player]
+    M --> J
+    J --> N[evaluateJavascript e postMessage: PlayerManager.playNow]
+    N --> O[Dicionário remoto e animações dos sinais]
+    O --> P[Avatar sinaliza; tokens sem sinal podem ser soletrados]
+    P -->|Repetir: mesma glosa, sem novo POST| N

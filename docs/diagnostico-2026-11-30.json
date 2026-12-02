@@ -1,0 +1,74 @@
+{
+  "data": "2026-11-30",
+  "escopo": "Inspeção do código local e duas chamadas sintéticas ao servidor. Não houve alteração do aplicativo nem teste visual da soletração no celular do usuário.",
+  "api": {
+    "base_url": "https://libras-facil-utfpr.duckdns.org/",
+    "endpoint": "/traduzir",
+    "campo_entrada": "texto_portugues",
+    "modelo_declarado_por_GET_raiz": "unsloth/Llama-3.2-1B-Instruct",
+    "GET_raiz_total_s": 0.283733,
+    "health": "GET /health retorna 404; o status é exposto em GET /.",
+    "prompt_e_hardware": "Não disponíveis. A usuária responsável pelo servidor precisa fornecer código/configuração.",
+    "testes": [
+      {
+        "texto": "Eu fui ao banco sacar dinheiro.",
+        "http": 200,
+        "tempo_ate_TLS_s": 0.276360,
+        "tempo_ate_primeiro_byte_s": 13.068835,
+        "tempo_total_s": 13.069301,
+        "glosa": "EU AO BANCO SACAR DINHEIRO [PASSADO]",
+        "tokens_ausentes_do_catalogo": ["AO", "[PASSADO]"]
+      },
+      {
+        "texto": "Bom dia, como vai?",
+        "http": 200,
+        "tempo_ate_TLS_s": 0.099733,
+        "tempo_ate_primeiro_byte_s": 12.134626,
+        "tempo_total_s": 12.135449,
+        "glosa": "BOM DIA EU VAI [PASSADO]",
+        "tokens_ausentes_do_catalogo": ["[PASSADO]"],
+        "observacao": "Saída acrescenta EU e marcador de passado, sem preservar explicitamente a pergunta. Isso requer revisão do modelo/prompt, além da compatibilidade lexical."
+      }
+    ],
+    "limite_da_medicao": "Duas amostras deste Windows, sem logs do backend. Inclui rede, proxy, fila, inferência e pós-processamento; não é tempo isolado de GPU nem benchmark."
+  },
+  "colab_local": {
+    "arquivo": "LIBRASFACIL_CORRIGIDO.ipynb",
+    "modelo": "meta-llama/Llama-3.1-8B-Instruct",
+    "quantizacao": "4 bits NF4",
+    "adaptacao": "System prompt e exemplos few-shot, sem treinamento adicional dos pesos.",
+    "validacao": "O pipeline local consulta o catálogo e bloqueia marcadores como [PASSADO]. Essa validação lexical não foi integrada ao Android atual."
+  },
+  "vlibras": {
+    "player": "https://vlibras.gov.br/app/unity/index.html",
+    "manifesto": "https://vlibras.gov.br/app/unity/playerweb.json",
+    "cdn_observado": "https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/vlibras-portal@v7.12.3/app/unity/",
+    "content_length_observados": {
+      "playerweb.data.unityweb?v=7.12.2": 16992528,
+      "playerweb.wasm.code.unityweb?v=7.12.2": 2996753,
+      "playerweb.wasm.framework.unityweb?v=7.12.2": 76883
+    },
+    "soma_bytes": 20066164,
+    "cache_http_observado": "public, max-age=31536000, s-maxage=31536000, immutable",
+    "memoria_configurada_no_manifesto_bytes": 268435456,
+    "catalogo": "https://dicionario2.vlibras.gov.br/static/TREES/2018.3.1.json",
+    "quantidade_sinais_catalogo": 22498,
+    "catalogo_download_s": 5.133968,
+    "catalogo_bytes": 3474076,
+    "observacoes": [
+      "O app envia a glosa inteira diretamente a playNow; não envia JSON ao player e não retraduz o português usando o serviço de tradução do VLibras.",
+      "Não há validação dos tokens contra o catálogo no app. O catálogo acima foi consultado somente neste diagnóstico.",
+      "A ausência de tokens é evidência de incompatibilidade e hipótese forte para a soletração; também é necessário verificar downloads dos sinais no dispositivo afetado.",
+      "O player é inicializado em onCreate e destruído em onDestroy. Mesmo com cache HTTP, uma nova WebView precisa reinicializar o motor 3D.",
+      "O carregamento do avatar começa ao abrir a tela e pode ocorrer em paralelo à tradução. Os dois tempos não devem ser somados automaticamente.",
+      "Não foi medido o tempo até primeiro quadro do avatar no celular. Tamanho dos arquivos e tempo de download do catálogo não equivalem a essa métrica."
+    ]
+  },
+  "proximos_passos": [
+    "Confirmar com a responsável o modelo efetivo, prompt, exemplos, dispositivo CPU/GPU e métricas da API.",
+    "Comparar o prompt ativo com o notebook corrigido; não aumentar o modelo sem medir o impacto de latência.",
+    "Adicionar validação/adaptação explícita para o vocabulário VLibras, preservando o sentido. Não remover [PASSADO] ou substituir palavras cegamente.",
+    "Medir separadamente fila, inferência, resposta JSON, player pronto e primeiro sinal; considerar retorno mais enxuto, modelo residente e cache apropriado.",
+    "Aproveitar cache de arquivos e evitar recriação desnecessária da WebView; validar as mudanças no celular real."
+  ]
+}
